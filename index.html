@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100x100 · Cent per Cent · Comercios adheridos ACQ Quart de Poblet</title>
+<meta name="description" content="Campaña 100x100 de la ACQ: por cada compra de más de 5&nbsp;€ en los comercios adheridos te dan un boleto. Sorteamos 100 tarjetas regalo de 100&nbsp;€.">
+<meta property="og:title" content="100x100 · 100 tarjetas regalo de 100&nbsp;€ · ACQ Quart de Poblet">
+<meta property="og:description" content="Compra más de 5&nbsp;€ en los comercios adheridos, rellena tu boleto, déjalo en el buzón del Ayuntamiento y participa en los sorteos del 9 y el 16 de diciembre.">
+<meta property="og:image" content="img/acq.jpg">
+<meta name="theme-color" content="#1E0F1C">
+<link rel="icon" href="img/acq.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#F39A1E; --orange-l:#FFC46B; --orange-d:#C9760A; --purple:#8E1F86; --purple-d:#4A0E45;
+  --lime:#C6E03A; --pink:#E2659E; --teal:#35A6C2; --red:#C8323F; --green:#4E8A3A;
+  --ink:#1E0F1C; --cream:#FFF6EA; --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;padding:70px 0 110px;color:#fff;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(90% 60% at 50% 0%,#3A1436 0%,var(--ink) 60%,#0F070E 100%)}
+/* guirnalda de luces */
+.lights{position:absolute;left:-2%;right:-2%;top:0;height:70px;z-index:3;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.bulb{animation:blink 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 8px currentColor)}50%{opacity:.35;filter:none}}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);animation:snow var(--d) linear var(--dl) infinite}
+@keyframes snow{to{transform:translate3d(var(--x),105vh,0)}}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-txt{display:grid;gap:18px;justify-items:start}
+.logo-card{background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 14px 40px rgba(0,0,0,.4);transform:rotate(-3deg);animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
+.logo-card img{width:clamp(120px,22vw,170px)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+.kicker{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(11px,2.4vw,14px);color:var(--lime);
+  border:1px solid rgba(198,224,58,.45);padding:7px 15px;border-radius:99px;animation:up .8s .15s both}
+h1{margin:0;font-weight:900;line-height:.85;letter-spacing:-.04em;font-size:clamp(70px,20vw,150px);display:flex;align-items:center;gap:.04em}
+h1 .x{font-size:.55em;color:var(--pink);display:inline-block;text-shadow:0 0 24px rgba(226,101,158,.8);animation:xpop .7s cubic-bezier(.2,1.8,.4,1) .75s both,spinx 6s ease-in-out 2s infinite}
+@keyframes xpop{from{transform:scale(0) rotate(-180deg)}}
+@keyframes drop{0%{transform:translateY(-140%) scale(.6) rotate(-12deg);opacity:0}60%{opacity:1}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-200% 0}}
+@keyframes spinx{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(180deg) scale(1.2)}}
+h1 .c{display:inline-flex}
+h1 .c span{display:inline-block;
+  background:linear-gradient(100deg,var(--orange-d) 0%,var(--orange) 25%,var(--orange-l) 42%,#fff6dc 50%,var(--orange-l) 58%,var(--orange) 75%,var(--orange-d) 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:drop .9s cubic-bezier(.2,1.6,.4,1) var(--dl) both,shine 4s linear calc(var(--dl) + 1s) infinite;
+  filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+.sub{margin:0;font-size:clamp(18px,3.6vw,24px);font-weight:500;max-width:560px;animation:up .9s .35s both}
+.sub b{color:var(--orange-l)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;animation:up .9s .5s both}
+.btn{appearance:none;border:0;font:inherit;font-weight:800;font-size:16px;padding:15px 26px;border-radius:99px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.96)}
+.btn-main{background:var(--orange);color:var(--ink);box-shadow:0 6px 0 var(--orange-d),0 14px 30px rgba(0,0,0,.35)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.35)}
+
+/* luces desenfocadas */
+.bokeh{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;background:var(--c);filter:blur(var(--b));opacity:.45;animation:drift var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes drift{to{transform:translate(var(--x),var(--y)) scale(1.25);opacity:.2}}
+
+/* regalo interactivo */
+.stage{position:relative;height:clamp(330px,40vw,450px);display:grid;place-items:end center;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;animation:up 1s .4s both}
+.rays{position:absolute;left:50%;bottom:30%;width:min(150%,620px);aspect-ratio:1;translate:-50% 50%;border-radius:50%;opacity:0;transform:scale(.3);
+  background:repeating-conic-gradient(rgba(255,196,107,.38) 0 10deg,transparent 10deg 24deg);
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);transition:opacity .6s,transform 1s cubic-bezier(.2,1.3,.4,1)}
+.stage.open .rays{opacity:1;transform:scale(1);animation:spin 18s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.glow{position:absolute;left:50%;bottom:24%;width:60%;aspect-ratio:1;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,229,138,.85),transparent);opacity:0;transition:opacity .5s}
+.stage.open .glow{opacity:1;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.7}}
+.box{position:relative;z-index:4;width:clamp(170px,21vw,230px);aspect-ratio:1.35;margin-bottom:6px}
+.stage:not(.open) .box{animation:wiggle 2.6s ease-in-out 1.6s infinite}
+@keyframes wiggle{0%,70%,100%{transform:none}74%{transform:rotate(-6deg) translateY(-6px)}78%{transform:rotate(6deg) translateY(-10px)}82%{transform:rotate(-4deg) translateY(-4px)}86%{transform:rotate(2deg)}}
+.box .body{position:absolute;inset:18% 0 0;border-radius:12px;border:4px solid var(--ink);
+  background:linear-gradient(90deg,transparent 42%,var(--lime) 42% 58%,transparent 58%),repeating-linear-gradient(45deg,var(--purple) 0 16px,#9d2c95 16px 32px);box-shadow:0 18px 30px rgba(0,0,0,.45)}
+.box .body::after{content:"100×100";position:absolute;left:0;right:0;bottom:10%;text-align:center;font-weight:900;font-size:clamp(15px,1.8vw,20px);color:#fff;letter-spacing:.04em;
+  text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink)}
+.box .lid{position:absolute;left:-7%;right:-7%;top:4%;height:22%;border-radius:10px;border:4px solid var(--ink);z-index:2;
+  background:linear-gradient(90deg,transparent 42%,var(--lime) 42% 58%,transparent 58%),var(--pink);transform-origin:20% 100%}
+.box .bow{position:absolute;left:50%;bottom:96%;width:46%;height:80%;translate:-50% 0}
+.box .bow::before,.box .bow::after{content:"";position:absolute;bottom:0;width:52%;height:85%;border:4px solid var(--ink);background:var(--lime);border-radius:50% 50% 10% 50%}
+.box .bow::before{left:0;transform:rotate(-28deg);transform-origin:100% 100%}
+.box .bow::after{right:0;transform:rotate(28deg) scaleX(-1);transform-origin:0 100%}
+.stage.open .lid{animation:lidoff .9s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes lidoff{30%{transform:translate(-10px,-60px) rotate(-18deg)}100%{transform:translate(-140px,-260px) rotate(-60deg);opacity:0}}
+.gcard{position:absolute;z-index:3;left:50%;bottom:18%;width:clamp(170px,20vw,250px);aspect-ratio:1.586;margin-left:calc(clamp(170px,20vw,250px) / -2);border-radius:16px;padding:14px 16px;
+  display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 0 0 4px var(--ink),0 22px 50px rgba(0,0,0,.5);
+  transform-origin:50% 150%;transform:translateY(40%) scale(.5);opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.4,1) var(--dl),opacity .3s var(--dl)}
+.stage.open .gcard{opacity:1;transform:translateY(var(--y)) rotate(var(--r))}
+.gcard::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 48%,transparent 62%);background-size:250% 100%;animation:gshine 3.5s ease-in-out infinite}
+@keyframes gshine{0%{background-position:150% 0}60%,100%{background-position:-100% 0}}
+.gcard .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:11px;letter-spacing:.08em}
+.gcard .chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(135deg,#FFE58A,#D9A520);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.gcard .amt{font-weight:900;font-size:clamp(40px,5.5vw,58px);line-height:1}
+.gcard .foot{font-weight:700;font-size:clamp(8px,1vw,10px);letter-spacing:.1em;opacity:.9;white-space:nowrap}
+.tap{position:absolute;z-index:6;left:50%;bottom:-6px;translate:-50% 100%;white-space:nowrap;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);padding:7px 16px;border-radius:99px;transition:opacity .4s}
+.tap span{display:inline-block;animation:point 1.2s ease-in-out infinite}
+@keyframes point{50%{transform:translateY(-5px)}}
+.stage.open .tap{opacity:0}
+.badge{position:absolute;right:0;top:2%;z-index:6;width:clamp(88px,11vw,116px);aspect-ratio:1;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-content:center;text-align:center;
+  font-weight:900;line-height:1;box-shadow:0 0 0 4px var(--ink),0 12px 30px rgba(0,0,0,.4);transform:scale(0) rotate(-90deg);transition:transform .7s cubic-bezier(.2,1.8,.4,1) .7s}
+.stage.open .badge{transform:rotate(12deg)}
+.badge b{font-size:clamp(28px,3.6vw,38px)}
+.badge small{font-size:clamp(10px,1.3vw,12px);font-weight:800}
+.spark{position:absolute;z-index:5;color:var(--c);font-size:var(--s);animation:twinkle 2s ease-in-out var(--dl) infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@media (max-width:640px){.stage{margin-bottom:40px}.badge{right:2%}}
+
+/* cuenta atrás */
+.countdown{grid-column:1/-1;justify-self:center;margin-top:10px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.15);border-radius:24px;
+  padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;animation:up .9s .65s both}
+.countdown .lbl{font-weight:700;font-size:15px;text-align:center}
+.countdown .lbl b{display:block;color:var(--lime);font-size:19px}
+.cd{display:flex;gap:8px}
+.cd div{min-width:64px;text-align:center;background:#fff;color:var(--ink);border-radius:14px;padding:8px 6px 6px;box-shadow:0 5px 0 var(--orange)}
+.cd b{display:block;font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cd div.flip{animation:flip .45s ease}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.cd small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+
+.stripe{position:absolute;left:0;right:0;bottom:0;height:44px;z-index:3;background:
+  repeating-linear-gradient(-45deg,var(--orange) 0 26px,var(--cream) 26px 52px,var(--purple) 52px 78px,var(--cream) 78px 104px,var(--lime) 104px 130px,var(--cream) 130px 156px,var(--pink) 156px 182px,var(--cream) 182px 208px);
+  background-size:294px 100%;animation:slide 8s linear infinite}
+@keyframes slide{to{background-position:294px 0}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:84px 0}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);background:#fff;border:2px solid var(--purple);padding:5px 14px;border-radius:99px}
+h2{font-size:clamp(34px,7vw,60px);line-height:1;margin:14px 0 12px;font-weight:900;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--orange)}
+.lead{font-size:18px;max-width:640px;margin:0;opacity:.85}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px 20px;margin-top:48px;counter-reset:s}
+.step{position:relative;background:#fff;border-radius:var(--radius);padding:32px 22px 24px;border:3px solid var(--ink);box-shadow:0 10px 0 var(--c)}
+.step .n{position:absolute;top:-22px;left:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;background:var(--c);color:#fff;border:3px solid var(--ink)}
+.step .ico{width:66px;height:66px;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:21px;font-weight:800;line-height:1.15}
+.step p{margin:0;opacity:.8}
+.step .pill{display:inline-block;margin-top:10px;font-weight:800;font-size:13px;background:var(--ink);color:#fff;padding:4px 10px;border-radius:99px}
+
+/* escena animada: tienda -> boleto -> buzón */
+.scene{position:relative;margin:56px auto 0;max-width:900px;height:220px;border:3px solid var(--ink);border-radius:28px;overflow:hidden;
+  background:linear-gradient(180deg,#2B1430 0%,#3E1A43 65%,#2A1830 65%)}
+.scene .street{position:absolute;left:0;right:0;bottom:0;height:35%;background:repeating-linear-gradient(90deg,#3a2540 0 60px,#33203a 60px 120px)}
+.scene .shop,.scene .ayto{position:absolute;bottom:35%}
+.scene .shop{left:6%;width:150px}
+.scene .ayto{right:6%;width:170px}
+.scene .ticket{position:absolute;left:18%;bottom:58%;width:64px;height:38px;border-radius:6px;background:#fff;border:3px solid var(--ink);
+  display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--purple);animation:fly 4.5s cubic-bezier(.45,0,.3,1) infinite}
+.scene .ticket::before,.scene .ticket::after{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#3E1A43;border:3px solid var(--ink)}
+.scene .ticket::before{left:-8px}.scene .ticket::after{right:-8px}
+@keyframes fly{
+  0%{transform:translate(0,30px) scale(.4) rotate(0);opacity:0}
+  12%{transform:translate(0,0) scale(1) rotate(-8deg);opacity:1}
+  70%{transform:translate(calc(var(--dx) * 1px),-40px) scale(1) rotate(10deg);opacity:1}
+  85%{transform:translate(calc(var(--dx) * 1px),18px) scale(.5) rotate(0);opacity:1}
+  90%,100%{transform:translate(calc(var(--dx) * 1px),26px) scale(.3);opacity:0}}
+.scene .lbl{position:absolute;bottom:8px;font-weight:800;font-size:12px;color:#fff;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.scene .l1{left:6%}.scene .l2{right:6%}
+.scene .pop{position:absolute;right:15%;top:12%;font-weight:900;color:var(--lime);font-size:18px;opacity:0;animation:popx 4.5s infinite}
+@keyframes popx{0%,86%{opacity:0;transform:translateY(10px)}90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+
+/* buzón */
+.buzon{background:var(--purple);color:#fff}
+.buzon .eyebrow{background:transparent;color:var(--lime);border-color:var(--lime)}
+.buzon-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:26px 0 18px}
+.week div{border-radius:14px;padding:12px 0;text-align:center;font-weight:900;font-size:18px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.35);border:2px dashed rgba(255,255,255,.2)}
+.week div.on{background:var(--lime);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);animation:bob 2.4s ease-in-out var(--dl) infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.clock{display:flex;align-items:center;gap:16px;font-weight:900;font-size:clamp(30px,6vw,46px)}
+.clock span{font-size:.5em;opacity:.7;font-weight:700}
+.mailbox{justify-self:center;width:min(320px,80%)}
+.mailbox .flag{transform-origin:20% 90%;animation:flag 4.5s ease-in-out infinite}
+@keyframes flag{0%,80%{transform:rotate(0)}86%,96%{transform:rotate(-70deg)}100%{transform:rotate(0)}}
+.mailbox .slipin{animation:slip 4.5s ease-in infinite}
+@keyframes slip{0%,55%{transform:translateY(-70px);opacity:0}62%{opacity:1;transform:translateY(-55px)}80%{transform:translateY(8px);opacity:1}84%,100%{transform:translateY(8px);opacity:0}}
+.btn-lime{background:var(--lime);color:var(--ink);box-shadow:0 5px 0 var(--ink);border:3px solid var(--ink)}
+
+/* sorteos */
+.draws{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:40px}
+.draw{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:24px;display:flex;gap:20px;align-items:center;box-shadow:0 10px 0 var(--ink)}
+.cal{flex:none;width:104px;border:3px solid var(--ink);border-radius:16px;overflow:hidden;text-align:center;background:#fff;transform:rotate(-4deg)}
+.cal .m{background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:5px;letter-spacing:.12em}
+.cal .d{font-weight:900;font-size:50px;line-height:1.1;padding:2px 0 6px}
+.draw h3{margin:0 0 4px;font-size:22px;font-weight:900}
+.draw p{margin:0;opacity:.8}
+.status{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:99px;background:var(--lime)}
+.status.done{background:#e5e1e6;color:#6b6070}
+.big-total{margin:50px auto 0;max-width:760px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;text-align:center;
+  background:var(--ink);color:#fff;border-radius:28px;padding:28px 26px;box-shadow:0 12px 0 var(--orange)}
+.big-total .eq{font-weight:900;font-size:clamp(34px,7vw,58px);line-height:1}
+.big-total .eq em{font-style:normal;color:var(--orange-l)}
+.big-total p{margin:0;flex-basis:100%;font-weight:600;opacity:.8}
+.phone{display:inline-block;animation:ring 2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}64%,72%,80%{transform:rotate(-14deg)}68%,76%{transform:rotate(14deg)}}
+
+/* ---------- DIRECTORIO ---------- */
+.dir-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.counter{display:flex;align-items:baseline;gap:10px;font-weight:800}
+.counter b{font-size:clamp(54px,11vw,86px);line-height:1;color:var(--purple);font-weight:900;font-variant-numeric:tabular-nums}
+.toolbar{position:sticky;top:0;z-index:20;margin-top:28px;padding:14px 0;background:rgba(255,246,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search{display:flex;gap:10px;align-items:center}
+.search label{position:relative;flex:1}
+.search input{width:100%;font:inherit;font-size:17px;font-weight:500;padding:15px 18px 15px 50px;border-radius:99px;border:3px solid var(--ink);background:#fff;outline:none;transition:box-shadow .2s}
+.search input:focus{box-shadow:0 0 0 5px rgba(243,154,30,.45)}
+.search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;height:22px}
+.btn-dice{background:var(--pink);color:#fff;box-shadow:0 5px 0 #A83F6E;border:3px solid var(--ink);padding:12px 20px;white-space:nowrap}
+.btn-dice .d{display:inline-block;font-size:20px}
+.btn-dice.roll .d{animation:roll .6s}
+@keyframes roll{to{transform:rotate(720deg)}}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;font:inherit;font-weight:700;font-size:14px;padding:8px 15px;border-radius:99px;border:2px solid var(--ink);background:#fff;cursor:pointer;display:flex;gap:7px;align-items:center;transition:background .2s,color .2s,transform .15s}
+.filters button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.filters button small{opacity:.6;font-weight:600}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.filters button:active{transform:scale(.95)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:22px}
+.card{position:relative;background:#fff;border-radius:18px;padding:18px 18px 16px 24px;border:2px solid rgba(30,15,28,.1);overflow:hidden;display:flex;flex-direction:column;gap:6px;
+  opacity:0;transform:translateY(24px) scale(.97);transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.in{opacity:1;transform:none;transition:opacity .5s var(--dl,0s),transform .5s cubic-bezier(.2,1.2,.4,1) var(--dl,0s),box-shadow .25s,border-color .25s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px rgba(30,15,28,.14);border-color:var(--c)}
+.card .tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--c) 18%,#fff);padding:3px 9px;border-radius:99px}
+.card h3{margin:2px 0 0;font-size:17px;line-height:1.2;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.card .addr{display:flex;gap:6px;align-items:flex-start;font-size:14px;opacity:.75;margin:0}
+.card .addr svg{flex:none;width:16px;height:16px;margin-top:2px}
+.card .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--purple);text-decoration:none}
+.card .go:hover{text-decoration:underline}
+.card.lucky{animation:lucky 1.8s ease-in-out 2;border-color:var(--orange);z-index:2}
+@keyframes lucky{0%,100%{box-shadow:0 0 0 0 rgba(243,154,30,0)}30%{box-shadow:0 0 0 10px rgba(243,154,30,.6);transform:scale(1.04)}}
+mark{background:var(--orange-l);color:inherit;border-radius:4px;padding:0 2px}
+.empty{display:none;text-align:center;padding:50px 20px;font-weight:600}
+.empty.show{display:block}
+.empty .e{font-size:54px}
+
+/* FAQ */
+.faq{background:#fff;border-top:3px solid var(--ink)}
+.faq-list{max-width:820px;margin:36px auto 0;display:grid;gap:12px}
+details{border:3px solid var(--ink);border-radius:18px;background:var(--cream);overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:800;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:900;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 20px 18px;font-size:16px;opacity:.85}
+
+footer{background:#fff;padding:60px 0 40px;border-top:6px solid var(--orange)}
+.collab{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px;text-align:center;opacity:.6;margin:0 0 24px}
+.logos{display:flex;flex-wrap:wrap;gap:30px 46px;align-items:center;justify-content:center}
+.logos img{height:70px;width:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s}
+.logos img:hover{transform:scale(1.06)}
+.logos .acq{height:96px}
+.fine{text-align:center;font-size:13px;opacity:.6;margin-top:36px}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--orange);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--ink);opacity:0;translate:0 20px;pointer-events:none;transition:opacity .3s,translate .3s}
+.totop.show{opacity:1;translate:0 0;pointer-events:auto}
+
+@media (min-width:861px){h1{font-size:clamp(90px,10vw,150px)}}
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr;text-align:center}
+  .hero-txt{justify-items:center}
+  h1{justify-content:center}
+  .cta-row{justify-content:center}
+  .buzon-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .hero{padding-top:64px}
+  .search{flex-wrap:wrap}
+  .search label{flex-basis:100%}
+  .btn-dice{width:100%;justify-content:center}
+  .cd div{min-width:58px}
+  .cd b{font-size:26px}
+  .scene{height:190px}
+  .scene .shop{width:110px}.scene .ayto{width:120px}
+  .week{gap:5px}.week div{font-size:15px;padding:10px 0}
+  .draw{flex-direction:column;text-align:center}
+  .logos img{height:52px}.logos .acq{height:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= HERO ======= -->
+<header class="hero" id="top">
+  <div class="lights" id="lights" aria-hidden="true"></div>
+  <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="logo-card"><img src="img/acq.jpg" alt="ACQ · Asociación de Comerciantes de Quart de Poblet"></div>
+      <span class="kicker">Campaña de Navidad · Cent per Cent</span>
+      <h1 aria-label="100 por 100"><span class="c"><span style="--dl:.2s">1</span><span style="--dl:.3s">0</span><span style="--dl:.4s">0</span></span><span class="x">×</span><span class="c"><span style="--dl:.9s">1</span><span style="--dl:1s">0</span><span style="--dl:1.1s">0</span></span></h1>
+      <p class="sub">¡Sorteamos <b>100 tarjetas regalo de 100&nbsp;€</b>! Por cada compra de <b>más de 5&nbsp;€</b> en los comercios adheridos, te dan un boleto para participar.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#participar">¿Cómo participo?</a>
+        <a class="btn btn-ghost" href="#comercios">Ver comercios adheridos ↓</a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="Abre el regalo">
+      <div class="rays"></div><div class="glow"></div>
+      <div class="box"><div class="lid"><div class="bow"></div></div><div class="body"></div></div>
+      <div class="badge"><b>100</b><small>TARJETAS</small></div>
+      <div class="tap"><span>👆</span> ¡Toca y abre tu regalo!</div>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="lbl" id="cdLabel"></div>
+      <div class="cd" id="cd"></div>
+    </div>
+  </div>
+  <div class="stripe" aria-hidden="true"></div>
+</header>
+
+<!-- ======= CÓMO PARTICIPAR ======= -->
+<section id="participar">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Así de fácil</span>
+    <h2>¿Cómo <em>participo?</em></h2>
+    <p class="lead">Compra en los comercios de la ACQ, rellena tu boleto y déjalo en el buzón del Ayuntamiento.</p>
+  </div>
+  <div class="wrap steps" id="steps"></div>
+
+  <div class="wrap">
+    <div class="scene reveal" id="scene" aria-hidden="true">
+      <div class="street"></div>
+      <svg class="shop" viewBox="0 0 150 130">
+        <rect x="10" y="40" width="130" height="90" fill="#FFF6EA" stroke="#1E0F1C" stroke-width="4"/>
+        <path d="M4 40h142l-10-28H14z" fill="#F39A1E" stroke="#1E0F1C" stroke-width="4"/>
+        <path d="M4 40c9 12 26 12 35 0 9 12 26 12 36 0 9 12 26 12 35 0 9 12 27 12 36 0" fill="#fff" stroke="#1E0F1C" stroke-width="4"/>
+        <rect x="24" y="66" width="50" height="40" fill="#FFC46B" stroke="#1E0F1C" stroke-width="4"/>
+        <rect x="90" y="66" width="36" height="64" fill="#8E1F86" stroke="#1E0F1C" stroke-width="4"/>
+        <text x="75" y="31" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="15" fill="#1E0F1C">ACQ</text>
+      </svg>
+      <svg class="ayto" viewBox="0 0 170 140">
+        <path d="M10 50 85 10l75 40z" fill="#C8323F" stroke="#1E0F1C" stroke-width="4"/>
+        <rect x="18" y="50" width="134" height="90" fill="#FFF6EA" stroke="#1E0F1C" stroke-width="4"/>
+        <g fill="#C6E03A" stroke="#1E0F1C" stroke-width="4"><rect x="32" y="64" width="22" height="30"/><rect x="74" y="64" width="22" height="30"/><rect x="116" y="64" width="22" height="30"/></g>
+        <rect x="70" y="104" width="30" height="36" fill="#8E1F86" stroke="#1E0F1C" stroke-width="4"/>
+        <rect x="112" y="104" width="30" height="24" rx="4" fill="#F39A1E" stroke="#1E0F1C" stroke-width="4"/>
+        <rect x="118" y="111" width="18" height="4" fill="#1E0F1C"/>
+      </svg>
+      <div class="ticket" id="flyTicket">BOLETO</div>
+      <div class="pop">¡Dentro! ✓</div>
+      <span class="lbl l1">Tu comercio</span><span class="lbl l2">Buzón del Ayuntamiento</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BUZÓN ======= -->
+<section class="buzon" id="buzon">
+  <div class="wrap buzon-grid">
+    <div class="reveal">
+      <span class="eyebrow">Dónde y cuándo</span>
+      <h2>El buzón del <span style="color:var(--lime)">Ayuntamiento</span></h2>
+      <p class="lead">Deja tu boleto relleno en el buzón del Ayuntamiento de Quart de Poblet.</p>
+      <div class="week" id="week"></div>
+      <div class="clock">🕘 9:00 <span>a</span> 14:00</div>
+      <p style="margin:18px 0 26px;font-weight:600;opacity:.85">De lunes a viernes.</p>
+      <a class="btn btn-lime" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ajuntament+de+Quart+de+Poblet">📍 Cómo llegar al Ayuntamiento</a>
+    </div>
+    <svg class="mailbox reveal" viewBox="0 0 260 300" aria-hidden="true">
+      <rect x="118" y="170" width="24" height="130" fill="#1E0F1C"/>
+      <rect class="slipin" x="92" y="40" width="76" height="44" rx="6" fill="#fff" stroke="#1E0F1C" stroke-width="5"/>
+      <path d="M40 90a90 70 0 0 1 180 0v90H40z" fill="#F39A1E" stroke="#1E0F1C" stroke-width="6"/>
+      <rect x="80" y="84" width="100" height="14" rx="7" fill="#1E0F1C"/>
+      <text x="130" y="145" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="26" fill="#1E0F1C">100×100</text>
+      <g class="flag"><rect x="222" y="70" width="8" height="70" fill="#1E0F1C"/><rect x="222" y="70" width="34" height="24" fill="#E2659E" stroke="#1E0F1C" stroke-width="4"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ======= SORTEOS ======= -->
+<section id="sorteos">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Los sorteos</span>
+    <h2>Dos sorteos, <em>100 tarjetas</em></h2>
+    <p class="lead">Entre todos los boletos del buzón sorteamos 100 tarjetas regalo de 100&nbsp;€.</p>
+  </div>
+  <div class="wrap">
+    <div class="draws" id="draws"></div>
+    <div class="big-total reveal">
+      <div class="eq">100 × 100&nbsp;€ = <em>10.000 €</em></div>
+      <p>en tarjetas regalo. ¿Te ha tocado? <span class="phone">📞</span> ¡Te llamamos! Rellena bien tus datos en el boleto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= COMERCIOS ======= -->
+<section id="comercios">
+  <div class="wrap">
+    <div class="dir-head reveal">
+      <div>
+        <span class="eyebrow">Comercios adheridos</span>
+        <h2>¿Dónde <em>pedir tu boleto?</em></h2>
+        <p class="lead">Busca por nombre, calle o tipo de comercio. Pulsa «Cómo llegar» para abrirlo en el mapa.</p>
+      </div>
+      <div class="counter"><b id="count">0</b><span>puntos de venta</span></div>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" placeholder="Busca un comercio o una calle…" autocomplete="off" aria-label="Buscar comercio o calle">
+        </label>
+        <button class="btn btn-dice" id="dice" type="button"><span class="d">🎲</span> Comercio sorpresa</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty"><div class="e">🔍</div>No encontramos ningún comercio con esa búsqueda.<br>Prueba con otra palabra.</div>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section class="faq" id="dudas">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Dudas rápidas</span>
+    <h2>Preguntas <em>frecuentes</em></h2>
+  </div>
+  <div class="faq-list">
+    <details><summary>¿Cuánto tengo que gastar para conseguir un boleto?</summary><p>Más de 5&nbsp;€ en una compra en cualquiera de los comercios adheridos. Por cada compra, un boleto.</p></details>
+    <details><summary>¿Qué hago con el boleto?</summary><p>Rellénalo con tus datos y déjalo en el buzón del Ayuntamiento de Quart de Poblet, de lunes a viernes, de 9:00 a 14:00.</p></details>
+    <details><summary>¿Cuándo son los sorteos?</summary><p>El 9 y el 16 de diciembre. En total se sortean 100 tarjetas regalo de 100&nbsp;€.</p></details>
+    <details><summary>¿Cómo sé si me ha tocado?</summary><p>Si tu boleto sale premiado, te llamamos. Por eso es importante que rellenes bien tus datos.</p></details>
+    <details><summary>¿Qué comercios participan?</summary><p>Los que aparecen en el listado de esta página. Puedes buscarlos por nombre o por calle.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="collab">Organiza y colabora</p>
+    <div class="logos">
+      <img class="acq" src="img/acq.jpg" alt="ACQ · Asociación de Comerciantes de Quart de Poblet">
+      <img src="img/ajuntament-comerc.jpg" alt="Ajuntament de Quart de Poblet · Comerç">
+      <img src="img/quart-ocupacio.png" alt="Quart de Poblet · Economia i Ocupació">
+      <img src="img/gva.jpg" alt="Generalitat Valenciana · Conselleria de Industria, Turismo, Innovación y Comercio">
+    </div>
+    <p class="fine">© <span id="year"></span> ACQ · Asociación de Comerciantes de Quart de Poblet. Este año, comparte la ilusión de la Navidad con tu comercio de proximidad. 🧡</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Volver arriba">↑</button>
+<canvas id="confetti"></canvas>
+
+<script src="comercios.js"></script>
+<script>
+/* =====================================================================
+   DATOS DE LA CAMPAÑA — edita aquí si cambia algo
+   ===================================================================== */
+const CAMPANA = {
+  compraMinima: "5 €",
+  premio: { cantidad: 100, valor: "100&nbsp;€" },
+  buzon: { lugar: "Ayuntamiento de Quart de Poblet", dias: "De lunes a viernes", horario: "de 9:00 a 14:00" },
+  // día de cada sorteo (la cuenta atrás llega a las 00:00 de ese día, hora peninsular)
+  sorteos: [
+    { dia: 9,  fecha: "2026-12-09T00:00:00+01:00", titulo: "Primer sorteo" },
+    { dia: 16, fecha: "2026-12-16T00:00:00+01:00", titulo: "Segundo sorteo" },
+  ],
+};
+
+const COLORS = { alimentacion:"#E06A2B", hosteleria:"#C8323F", belleza:"#E2659E", salud:"#35A6C2", moda:"#8E1F86", hogar:"#4E8A3A", ocio:"#E0A21B", servicios:"#7C7C88" };
+const ICONS  = { alimentacion:"🥖", hosteleria:"☕", belleza:"💇", salud:"🩺", moda:"👗", hogar:"🛋️", ocio:"🎁", servicios:"🛠️" };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const total = COMERCIOS.length;
+$("#year").textContent = new Date().getFullYear();
+
+/* ---------- guirnalda ---------- */
+(() => {
+  const n = innerWidth < 640 ? 12 : 22, cols = ["#F39A1E","#C6E03A","#E2659E","#35A6C2","#FFE58A"];
+  let path = "M0 10 ", bulbs = "";
+  for (let i=0;i<n;i++){ const x0=i*100/n, x1=(i+1)*100/n, xm=(x0+x1)/2; path+=`Q${xm} 40 ${x1} 10 `;
+    bulbs+=`<g class="bulb" style="color:${cols[i%cols.length]};animation-delay:${-(i*.37)%1.6}s"><rect x="${xm-.4}" y="22" width=".8" height="4" fill="#555"/><ellipse cx="${xm}" cy="31" rx="1.1" ry="5" fill="currentColor"/></g>`; }
+  $("#lights").innerHTML = `<svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#2b2b2b" stroke-width=".5"/>${bulbs}</svg>`;
+})();
+/* ---------- nieve ---------- */
+(() => {
+  if (reduce) return;
+  const n = innerWidth < 640 ? 30 : 60; let h="";
+  for (let i=0;i<n;i++) h+=`<i style="left:${Math.random()*100}%;--s:${2+Math.random()*4}px;--o:${.3+Math.random()*.6};--d:${8+Math.random()*10}s;--dl:${-Math.random()*18}s;--x:${Math.random()*80-40}px"></i>`;
+  $("#snow").innerHTML = h;
+})();
+/* ---------- luces desenfocadas ---------- */
+(() => {
+  const cols=["#F39A1E","#E2659E","#C6E03A","#35A6C2","#8E1F86","#FFC46B"], n=innerWidth<640?8:14; let h="";
+  for(let i=0;i<n;i++){const sz=60+Math.random()*160;
+    h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--c:${cols[i%cols.length]};--b:${20+Math.random()*30}px;--d:${6+Math.random()*8}s;--dl:${-Math.random()*8}s;--x:${Math.random()*120-60}px;--y:${Math.random()*120-60}px"></i>`;}
+  $("#bokeh").innerHTML=h;
+})();
+/* ---------- regalo interactivo ---------- */
+(() => {
+  const st=$("#stage");
+  const cards=[["#8E1F86","-24deg","-58%"],["#35A6C2","-8deg","-74%"],["#E2659E","8deg","-74%"],["#F39A1E","22deg","-58%"]];
+  st.insertAdjacentHTML("beforeend", cards.map(([bg,r,y],i)=>`<div class="gcard" style="background:linear-gradient(135deg,${bg},color-mix(in srgb,${bg} 65%,#000));--r:${r};--y:${y};--dl:${.25+i*.1}s">
+    <div class="top"><span class="chip"></span><span>TARJETA REGALO</span></div><div class="amt">100&nbsp;€</div><div class="foot">COMPRA EN QUART · ACQ</div></div>`).join(""));
+  const sp=["✦","✧","★"], sc=["#FFE58A","#C6E03A","#fff","#E2659E"];
+  for(let i=0;i<10;i++) st.insertAdjacentHTML("beforeend",`<span class="spark" style="left:${5+Math.random()*90}%;top:${Math.random()*70}%;--c:${sc[i%4]};--s:${12+Math.random()*16}px;--dl:${Math.random()*2}s">${sp[i%3]}</span>`);
+  let opened=false, timer;
+  function open(auto){
+    if(opened){ // ya abierto: barajar las tarjetas
+      const cs=[...st.querySelectorAll(".gcard")], rs=cs.map(c=>[c.style.getPropertyValue("--r"),c.style.getPropertyValue("--y")]);
+      rs.push(rs.shift());
+      cs.forEach((c,i)=>{c.style.setProperty("--dl","0s");c.style.setProperty("--r",rs[i][0]);c.style.setProperty("--y",rs[i][1]);});
+      confettiBurst(st,60); return;
+    }
+    opened=true; clearTimeout(timer); st.classList.add("open"); st.setAttribute("aria-label","Regalo abierto: 100 tarjetas regalo de 100 euros");
+    setTimeout(()=>confettiBurst(st, auto?90:160), 350);
+  }
+  st.addEventListener("click",()=>open(false));
+  st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(false);}});
+  timer=setTimeout(()=>open(true), reduce?0:6500); // si nadie lo toca, se abre solo
+})();
+
+/* ---------- cuenta atrás ---------- */
+(() => {
+  const units = [["d","días"],["h","horas"],["m","min"],["s","seg"]];
+  $("#cd").innerHTML = units.map(([k,l])=>`<div><b id="cd-${k}">0</b><small>${l}</small></div>`).join("");
+  function tick(){
+    const now = Date.now();
+    const DAY = 864e5;
+    const today = CAMPANA.sorteos.find(s => now >= new Date(s.fecha).getTime() && now < new Date(s.fecha).getTime() + DAY);
+    if (today){ $("#cdLabel").innerHTML = `<b>¡Hoy es el sorteo!</b>${today.dia} de diciembre · si te toca, te llamamos`; $("#cd").style.display="none"; return; }
+    $("#cd").style.display="";
+    const next = CAMPANA.sorteos.find(s => new Date(s.fecha).getTime() > now);
+    if (!next){ $("#cdLabel").innerHTML = `<b>¡Sorteos realizados!</b>Gracias por comprar en Quart`; $("#cd").style.display="none"; return; }
+    const idx = CAMPANA.sorteos.indexOf(next);
+    $("#cdLabel").innerHTML = `Faltan para el ${idx ? "segundo" : "primer"} sorteo<b>${next.dia} de diciembre</b>`;
+    let t = Math.max(0, Math.floor((new Date(next.fecha).getTime() - now)/1000));
+    const v = { d:Math.floor(t/86400), h:Math.floor(t%86400/3600), m:Math.floor(t%3600/60), s:t%60 };
+    for (const k in v){ const el=$("#cd-"+k), val=String(v[k]).padStart(2,"0");
+      if(el.textContent!==val){ el.textContent=val; const p=el.parentNode; p.classList.remove("flip"); void p.offsetWidth; p.classList.add("flip"); } }
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- pasos ---------- */
+const steps = [
+  { c:"var(--orange)", t:`Compra más de ${CAMPANA.compraMinima}`, p:"En cualquiera de los comercios adheridos que verás más abajo.", pill:"+5 € = 1 boleto",
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#1E0F1C" stroke-width="4" stroke-linejoin="round"><path d="M12 22h40l-4 32H16z" fill="#F39A1E"/><path d="M23 22v-4a9 9 0 0 1 18 0v4"/></svg>` },
+  { c:"var(--purple)", t:"Rellena tu boleto", p:"El comercio te dará un boleto. Rellénalo con tus datos.", pill:"Con tus datos, bien claros",
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#1E0F1C" stroke-width="4" stroke-linejoin="round"><rect x="6" y="16" width="52" height="32" rx="5" fill="#fff"/><path d="M14 28h22M14 37h14" stroke="#8E1F86"/><path d="M44 46l12-20 4 3-12 20-6 2z" fill="#C6E03A"/></svg>` },
+  { c:"var(--green)", t:"Déjalo en el buzón", p:`En el ${CAMPANA.buzon.lugar}. ${CAMPANA.buzon.dias}, ${CAMPANA.buzon.horario}.`, pill:"L–V · 9:00 a 14:00",
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#1E0F1C" stroke-width="4" stroke-linejoin="round"><path d="M10 30a22 18 0 0 1 44 0v18H10z" fill="#C6E03A"/><path d="M22 28h20"/><path d="M32 48v12"/></svg>` },
+  { c:"var(--pink)", t:"¡Espera nuestra llamada!", p:"Sorteos el 9 y el 16 de diciembre. Si te toca una tarjeta de 100&nbsp;€, te llamamos.", pill:"9 y 16 de diciembre",
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#1E0F1C" stroke-width="4" stroke-linejoin="round"><path d="M18 8h12l4 14-7 5a30 30 0 0 0 14 14l5-7 14 4v12a6 6 0 0 1-6 6C26 56 8 38 8 14a6 6 0 0 1 6-6z" fill="#E2659E"/></svg>` },
+];
+$("#steps").innerHTML = steps.map((s,i)=>`<article class="step reveal" style="--c:${s.c};transition-delay:${i*.1}s"><span class="n">${i+1}</span><div class="ico">${s.ico}</div><h3>${s.t}</h3><p>${s.p}</p><span class="pill">${s.pill}</span></article>`).join("");
+
+/* distancia que recorre el boleto en la escena */
+function sizeScene(){ const sc=$("#scene"); $("#flyTicket").style.setProperty("--dx", Math.round(sc.clientWidth*.62)); }
+sizeScene(); addEventListener("resize", sizeScene);
+
+/* semana */
+$("#week").innerHTML = ["L","M","X","J","V","S","D"].map((d,i)=>`<div class="${i<5?"on":""}" style="--dl:${i*.15}s">${d}</div>`).join("");
+
+/* sorteos */
+function renderDraws(){
+  const now = Date.now();
+  $("#draws").innerHTML = CAMPANA.sorteos.map(s=>{
+    const t0 = new Date(s.fecha).getTime(), done = now >= t0 + 864e5, hoy = now >= t0 && !done;
+    return `<article class="draw reveal"><div class="cal"><div class="m">DIC</div><div class="d">${s.dia}</div></div>
+      <div><h3>${s.titulo}</h3><p>${s.dia} de diciembre</p><span class="status ${done?"done":""}">${done?"Realizado":hoy?"¡Hoy!":"Próximamente"}</span></div></article>`;}).join("");
+}
+renderDraws();
+
+/* ---------- confeti ---------- */
+const confettiBurst = (() => {
+  const cv=$("#confetti"), ctx=cv.getContext("2d"); let parts=[], raf=null;
+  const cols=["#F39A1E","#FFC46B","#8E1F86","#C6E03A","#E2659E","#35A6C2"];
+  function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  size(); addEventListener("resize",size);
+  function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    parts=parts.filter(p=>p.y<innerHeight+40 && p.life-->0);
+    for(const p of parts){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));ctx.restore();}
+    raf=parts.length?requestAnimationFrame(tick):null;
+  }
+  return (el,n=120)=>{
+    if(reduce) return;
+    const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2, v=4+Math.random()*9;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:6+Math.random()*7,h:9+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:220});}
+    if(!raf) tick();
+  };
+})();
+/* tocar el abanico = confeti */
+
+function countUp(el,to,ms=1400){
+  if(reduce){el.textContent=to;return;}
+  const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(f);})(t0);
+}
+
+/* ---------- directorio ---------- */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+COMERCIOS.forEach((c,i)=>{ c.i=i; c.key=norm(c.n+" "+c.a+" "+CATEGORIAS.find(k=>k.id===c.c).label); });
+let activeCat="all";
+const counts = COMERCIOS.reduce((m,c)=>(m[c.c]=(m[c.c]||0)+1,m),{});
+$("#filters").innerHTML = `<button type="button" data-c="all" aria-pressed="true" style="--c:var(--orange)"><i></i>Todos <small>${total}</small></button>` +
+  CATEGORIAS.map(k=>`<button type="button" data-c="${k.id}" aria-pressed="false" style="--c:${COLORS[k.id]}"><i></i>${ICONS[k.id]} ${k.label} <small>${counts[k.id]||0}</small></button>`).join("");
+function hl(text,q){
+  if(!q) return esc(text);
+  const n=norm(text), idx=n.indexOf(q); if(idx<0) return esc(text);
+  return esc(text.slice(0,idx))+"<mark>"+esc(text.slice(idx,idx+q.length))+"</mark>"+esc(text.slice(idx+q.length));
+}
+const pin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -40px 0px"});
+function render(){
+  const q=norm($("#q").value.trim());
+  const list=COMERCIOS.filter(c=>(activeCat==="all"||c.c===activeCat)&&(!q||c.key.includes(q)));
+  $("#grid").innerHTML=list.map((c,j)=>{
+    const cat=CATEGORIAS.find(k=>k.id===c.c);
+    const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.n+", "+c.a+", Quart de Poblet");
+    return `<article class="card" data-i="${c.i}" style="--c:${COLORS[c.c]};--dl:${Math.min(j%12,11)*.04}s">
+      <span class="tag">${ICONS[c.c]} ${cat.label}</span><h3>${hl(c.n,q)}</h3>
+      <p class="addr">${pin}<span>${hl(c.a||"Quart de Poblet",q)}</span></p>
+      <a class="go" href="${maps}" target="_blank" rel="noopener">Cómo llegar ↗</a></article>`;}).join("");
+  $("#empty").classList.toggle("show",!list.length);
+  document.querySelectorAll(".card").forEach(el=>reduce?el.classList.add("in"):io.observe(el));
+}
+$("#q").addEventListener("input",render);
+$("#filters").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  activeCat=b.dataset.c; document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b)); render();
+});
+$("#dice").addEventListener("click",()=>{
+  const d=$("#dice"); d.classList.remove("roll"); void d.offsetWidth; d.classList.add("roll");
+  $("#q").value=""; activeCat="all"; document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
+  render();
+  const pick=COMERCIOS[Math.floor(Math.random()*total)], el=document.querySelector(`.card[data-i="${pick.i}"]`);
+  el.classList.add("in"); el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  setTimeout(()=>{el.classList.add("lucky");confettiBurst(el,70);setTimeout(()=>el.classList.remove("lucky"),3700);},600);
+});
+render();
+
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){countUp($("#count"),total);o.disconnect();}})).observe($("#count"));
+document.querySelectorAll(".reveal").forEach(el=>reduce?el.classList.add("in"):io.observe(el));
+addEventListener("scroll",()=>$("#totop").classList.toggle("show",scrollY>innerHeight),{passive:true});
+$("#totop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
