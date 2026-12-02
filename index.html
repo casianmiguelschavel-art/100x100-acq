@@ -255,10 +255,8 @@ footer{background:#fff;padding:60px 0 40px;border-top:6px solid var(--orange)}
   .draw{flex-direction:column;text-align:center}
   .logos img{height:52px}.logos .acq{height:76px}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .snow{display:none}
-}
+/* Animaciones siempre activas: antes se apagaban si el ordenador tenía desactivadas las
+   animaciones de Windows («reducir movimiento»), por eso en el PC no se veían. */
 </style>
 </head>
 <body>
@@ -440,7 +438,7 @@ const CAMPANA = {
 
 const COLORS = { alimentacion:"#E06A2B", hosteleria:"#C8323F", belleza:"#E2659E", salud:"#35A6C2", moda:"#8E1F86", hogar:"#4E8A3A", ocio:"#E0A21B", servicios:"#7C7C88" };
 const ICONS  = { alimentacion:"🥖", hosteleria:"☕", belleza:"💇", salud:"🩺", moda:"👗", hogar:"🛋️", ocio:"🎁", servicios:"🛠️" };
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = false; // animaciones siempre activas, también en ordenador
 const $ = s => document.querySelector(s);
 const total = COMERCIOS.length;
 $("#year").textContent = new Date().getFullYear();
