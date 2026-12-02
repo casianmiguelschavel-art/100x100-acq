@@ -447,11 +447,23 @@ $("#year").textContent = new Date().getFullYear();
 
 /* ---------- guirnalda ---------- */
 (() => {
-  const n = innerWidth < 640 ? 12 : 22, cols = ["#F39A1E","#C6E03A","#E2659E","#35A6C2","#FFE58A"];
-  let path = "M0 10 ", bulbs = "";
-  for (let i=0;i<n;i++){ const x0=i*100/n, x1=(i+1)*100/n, xm=(x0+x1)/2; path+=`Q${xm} 40 ${x1} 10 `;
-    bulbs+=`<g class="bulb" style="color:${cols[i%cols.length]};animation-delay:${-(i*.37)%1.6}s"><rect x="${xm-.4}" y="22" width=".8" height="4" fill="#555"/><ellipse cx="${xm}" cy="31" rx="1.1" ry="5" fill="currentColor"/></g>`; }
-  $("#lights").innerHTML = `<svg viewBox="0 0 100 50" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#2b2b2b" stroke-width=".5"/>${bulbs}</svg>`;
+  /* se dibuja en píxeles reales: las bombillas mantienen su forma en cualquier ancho */
+  const cols = ["#F39A1E","#C6E03A","#E2659E","#35A6C2","#FFE58A"], el = $("#lights");
+  function draw(){
+    const W = el.clientWidth, H = 70, gap = W < 640 ? 56 : 72, n = Math.max(6, Math.round(W / gap)), step = W / n;
+    let path = "M0 8 ", bulbs = "";
+    for (let i=0;i<n;i++){
+      const x0 = i*step, x1 = x0+step, xm = x0+step/2;
+      path += `Q${xm} 34 ${x1} 8 `;
+      bulbs += `<g class="bulb" style="color:${cols[i%cols.length]};animation-delay:${-(i*.37)%1.6}s">
+        <rect x="${xm-3}" y="20" width="6" height="7" rx="1.5" fill="#3a3a3a"/>
+        <ellipse cx="${xm}" cy="36" rx="6" ry="9.5" fill="currentColor"/>
+        <ellipse cx="${xm-2}" cy="32" rx="1.6" ry="3.2" fill="#fff" opacity=".55"/></g>`;
+    }
+    el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${path}" fill="none" stroke="#2b2b2b" stroke-width="2"/>${bulbs}</svg>`;
+  }
+  draw();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
 })();
 /* ---------- nieve ---------- */
 (() => {
