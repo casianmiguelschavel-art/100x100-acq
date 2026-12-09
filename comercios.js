@@ -33,7 +33,7 @@ window.COMERCIOS = [
 },
 {
 "n": "ALFARO MUEBLES",
-"a": "Villalba de Lugo, 8",
+"a": "Av. Villalba de Lugo, 6",
 "c": "hogar"
 },
 {
@@ -63,7 +63,7 @@ window.COMERCIOS = [
 },
 {
 "n": "BAR CARLOS",
-"a": "Antonio Iturmendi, 1",
+"a": "C/ Margarita Salas, 1 (antes Antonio Iturmendi)",
 "c": "hosteleria"
 },
 {
@@ -138,7 +138,7 @@ window.COMERCIOS = [
 },
 {
 "n": "Charcutería Vicente Adalid",
-"a": "Mercado Municipal",
+"a": "Mercado Municipal, Plaça del Dau 4",
 "c": "alimentacion"
 },
 {
@@ -147,8 +147,8 @@ window.COMERCIOS = [
 "c": "servicios"
 },
 {
-"n": "Chicken cuart",
-"a": "Joanot Martorell",
+"n": "Chicken Quart",
+"a": "Joanot Martorell, 8",
 "c": "hosteleria"
 },
 {
@@ -197,8 +197,8 @@ window.COMERCIOS = [
 "c": "salud"
 },
 {
-"n": "El cairo",
-"a": "Avenida Sant Onofre nº 56",
+"n": "El Cairo",
+"a": "C/ Trafalgar, 57",
 "c": "servicios"
 },
 {
@@ -218,7 +218,7 @@ window.COMERCIOS = [
 },
 {
 "n": "ESTACIÓN DE SERVICIO 9 D'OCTUBRE",
-"a": "Avda. 9 d'Octubre, 22",
+"a": "Avda. 9 d'Octubre, 18",
 "c": "servicios"
 },
 {
@@ -302,7 +302,7 @@ window.COMERCIOS = [
 "c": "salud"
 },
 {
-"n": "HIPPEROFFICE",
+"n": "HIPEROFFICE",
 "a": "Joanot Martorell, 23",
 "c": "ocio"
 },
@@ -348,12 +348,12 @@ window.COMERCIOS = [
 },
 {
 "n": "La Bona Miga Mercat",
-"a": "Mare de Deu del Pilar, Mercat",
+"a": "Mercado Municipal, Plaça del Dau 4",
 "c": "alimentacion"
 },
 {
 "n": "la Mar Salá",
-"a": "Mare de Deu del Pilar, Mercat",
+"a": "Mercado Municipal, Plaça del Dau 4",
 "c": "alimentacion"
 },
 {
@@ -368,7 +368,7 @@ window.COMERCIOS = [
 },
 {
 "n": "LAMPARAS MOGALUX",
-"a": "Avda. San Onofre, 6",
+"a": "C/ Trafalgar, 7",
 "c": "hogar"
 },
 {
@@ -442,7 +442,7 @@ window.COMERCIOS = [
 "c": "servicios"
 },
 {
-"n": "Pa pernis i mes",
+"n": "Pa, Pernil i Més",
 "a": "Pizarro, 4",
 "c": "alimentacion"
 },
@@ -458,7 +458,7 @@ window.COMERCIOS = [
 },
 {
 "n": "PARABOLA",
-"a": "Abat Guillem d'Agulló",
+"a": "Abat Guillem d'Agulló, 5",
 "c": "servicios"
 },
 {
@@ -503,7 +503,7 @@ window.COMERCIOS = [
 },
 {
 "n": "Qué Huevos!",
-"a": "Mare de Deu del Pilar, Mercat",
+"a": "Mercado Municipal, Plaça del Dau 4",
 "c": "alimentacion"
 },
 {
@@ -512,8 +512,8 @@ window.COMERCIOS = [
 "c": "belleza"
 },
 {
-"n": "ronys ropa",
-"a": "C/ Trafalgar nº 49",
+"n": "Ronys ropa",
+"a": "C/ Trafalgar, 47",
 "c": "moda"
 },
 {
@@ -533,7 +533,7 @@ window.COMERCIOS = [
 },
 {
 "n": "Selenis & JP",
-"a": "Primer de Maig, 21",
+"a": "Primer de Maig, 23",
 "c": "belleza"
 },
 {

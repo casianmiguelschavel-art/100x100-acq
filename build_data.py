@@ -80,6 +80,33 @@ for row in ws.iter_rows(min_row=2, values_only=True):
     name = nice_name(str(name))
     items.append({"n": name, "a": nice_addr(str(addr or "")), "c": cat_of(name)})
 
+# Correcciones comprobadas en Google Maps (diciembre 2026): (nombre, dirección del Excel) -> (nombre, dirección corregida)
+GMAPS = {
+    ("El cairo", "Avenida Sant Onofre nº 56"): ("El Cairo", "C/ Trafalgar, 57"),
+    ("ESTACIÓN DE SERVICIO 9 D'OCTUBRE", "Avda. 9 d'Octubre, 22"): (None, "Avda. 9 d'Octubre, 18"),
+    ("ALFARO MUEBLES", "Villalba de Lugo, 8"): (None, "Av. Villalba de Lugo, 6"),
+    ("ronys ropa", "C/ Trafalgar nº 49"): ("Ronys ropa", "C/ Trafalgar, 47"),
+    ("Selenis & JP", "Primer de Maig, 21"): (None, "Primer de Maig, 23"),
+    ("BAR CARLOS", "Antonio Iturmendi, 1"): (None, "C/ Margarita Salas, 1 (antes Antonio Iturmendi)"),
+    ("Chicken cuart", "Joanot Martorell"): ("Chicken Quart", "Joanot Martorell, 8"),
+    ("PARABOLA", "Abat Guillem d'Agulló"): (None, "Abat Guillem d'Agulló, 5"),
+    ("LAMPARAS MOGALUX", "Avda. San Onofre, 6"): (None, "C/ Trafalgar, 7"),
+    ("Pa pernis i mes", "Pizarro, 4"): ("Pa, Pernil i Més", "Pizarro, 4"),
+    ("HIPPEROFFICE", "Joanot Martorell, 23"): ("HIPEROFFICE", "Joanot Martorell, 23"),
+    ("Charcutería Vicente Adalid", "Mercado Municipal"): (None, "Mercado Municipal, Plaça del Dau 4"),
+    ("La Bona Miga Mercat", "Mare de Deu del Pilar, Mercat"): (None, "Mercado Municipal, Plaça del Dau 4"),
+    ("la Mar Salá", "Mare de Deu del Pilar, Mercat"): (None, "Mercado Municipal, Plaça del Dau 4"),
+    ("Qué Huevos!", "Mare de Deu del Pilar, Mercat"): (None, "Mercado Municipal, Plaça del Dau 4"),
+}
+used = set()
+for it in items:
+    k = (it["n"], it["a"])
+    if k in GMAPS:
+        nn, na = GMAPS[k]; used.add(k)
+        it["n"] = nn or it["n"]; it["a"] = na
+missing = set(GMAPS) - used
+assert not missing, missing
+
 items.sort(key=lambda x: x["n"].lower())
 cats = [{"id": k, "label": l} for k, l, _ in CATS]
 with open("comercios.js", "w", encoding="utf-8") as f:
