@@ -578,7 +578,7 @@ function render(){
   const list=COMERCIOS.filter(c=>(activeCat==="all"||c.c===activeCat)&&(!q||c.key.includes(q)));
   $("#grid").innerHTML=list.map((c,j)=>{
     const cat=CATEGORIAS.find(k=>k.id===c.c);
-    const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.n+", "+c.a+", Quart de Poblet");
+    const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((c.a||c.n)+", 46930 Quart de Poblet, Valencia"); // solo la dirección del listado: el nombre hacía que Google llevara a otra sucursal
     return `<article class="card" data-i="${c.i}" style="--c:${COLORS[c.c]};--dl:${Math.min(j%12,11)*.04}s">
       <span class="tag">${ICONS[c.c]} ${cat.label}</span><h3>${hl(c.n,q)}</h3>
       <p class="addr">${pin}<span>${hl(c.a||"Quart de Poblet",q)}</span></p>
